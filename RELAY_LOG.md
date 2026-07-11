@@ -214,3 +214,7 @@ review: light window (apex DQ lane-tag chore only) audited clean — c0a4/8d67 l
 ## 2026-07-11 13:41 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
 
 Review: ledger-maint window (archive + tag-first lane migration) verified green — gaming-clean, 72 pass/1 skip, lints clean, v6 pointer; surfaced bf12 untyped-gate [id:bf12]
+
+## 2026-07-11 14:06 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
+
+reviewer: verified M3 owner-decided re-lane (da9f→INPUT-meeting, c0a4→INPUT-access); gaming-scan/lint/doctor clean; 0 open ROUTINE [id:da9f,c0a4]
