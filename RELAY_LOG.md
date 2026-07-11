@@ -210,3 +210,7 @@ Empty-window review: HEAD==relay-ckpt-20260702-0006 (Fable, same day) — classi
 ## 2026-07-02 09:10 — reviewer (claude-fable-5, relay-loop)
 
 review: light window (apex DQ lane-tag chore only) audited clean — c0a4/8d67 lane tags verified, gaming-scan clean, suite 72/1-skip green, relay-doctor 0 per-repo issues; 3 open items all HARD, routine_open=0 [id:c0a4,8d67]
+
+## 2026-07-11 13:41 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
+
+Review: ledger-maint window (archive + tag-first lane migration) verified green — gaming-clean, 72 pass/1 skip, lints clean, v6 pointer; surfaced bf12 untyped-gate [id:bf12]
