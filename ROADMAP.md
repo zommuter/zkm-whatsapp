@@ -24,7 +24,7 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
   - **Acceptance**: flagging only (never auto-merge identities — see core
     "name is not a UID" policy); proposal doc before implementation.
 
-- [ ] [HARD — hands] live-store migration + zkm-stt path lockstep <!-- id:da9f -->
+- [ ] [INPUT — meeting] live-store migration + zkm-stt path lockstep — (M3 relane 2026-07-11: MEETING) <!-- id:da9f -->
   - **Status 2026-06-26**: gate MET (id:058c + id:8040 both shipped) and tooling landed —
     `scripts/migrate_by_id.sh` (commit 8cadb6e): dry-run-by-default, idempotent flat→by-id
     `git mv` + trigger pause/resume + `zkm convert whatsapp` regen of the by-name view. Still
