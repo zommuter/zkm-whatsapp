@@ -9,14 +9,14 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
 
 ## Items
 
-- [ ] W7: smarter segmentation design note [HARD — meeting] <!-- id:367f -->
+- [ ] [INPUT — meeting] W7: smarter segmentation design note <!-- id:367f -->
   - **Why HARD**: design-only, explicitly GATED — do not start until v1 is live AND
     concrete retrieval pain from day-boundaries exists. Burst/temporal-density or
     per-thread re-segmentation must be additive and MUST NOT rewrite chat-level
     `thread_id`. See `~/src/zkm/docs/meeting-notes/2026-06-03-0952-zkm-whatsapp-scope.md`.
   - **Acceptance**: a design note (docs/), no code.
 
-- [ ] W11b: heuristic detection of informal "new number" messages [HARD — meeting] <!-- id:bf12 -->
+- [ ] [INPUT — meeting] W11b: heuristic detection of informal "new number" messages <!-- id:bf12 -->
   - **Why HARD**: multi-language pattern judgment, false-positive cost, and a
     human-confirmation flow that does not exist yet; depends on id:w11 landing and on
     the Phase 4 entity alias/synonym design. Gate: id:w11 shipped + at least one real
@@ -24,7 +24,7 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
   - **Acceptance**: flagging only (never auto-merge identities — see core
     "name is not a UID" policy); proposal doc before implementation.
 
-- [ ] live-store migration + zkm-stt path lockstep [HARD — hands] <!-- id:da9f -->
+- [ ] [HARD — hands] live-store migration + zkm-stt path lockstep <!-- id:da9f -->
   - **Status 2026-06-26**: gate MET (id:058c + id:8040 both shipped) and tooling landed —
     `scripts/migrate_by_id.sh` (commit 8cadb6e): dry-run-by-default, idempotent flat→by-id
     `git mv` + trigger pause/resume + `zkm convert whatsapp` regen of the by-name view. Still
