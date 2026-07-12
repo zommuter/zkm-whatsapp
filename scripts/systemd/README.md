@@ -60,3 +60,21 @@ Pieces:
 - **Backstop:** if you prefer time-based to event-based (or as a safety net), add a
   `.timer` with `OnCalendar=daily` + `Persistent=true` pointing at the same `.service` —
   the wrapper's newer-than guard makes redundant ticks no-ops.
+- **Sync-gate (avoids thrashing mid-sync):** on top of the newer-than guard, the
+  wrapper now waits for Syncthing to report the watched folder **fully synced**
+  (via its REST `db/completion` endpoint) before decrypting, so a burst of
+  `.path` triggers during the daily sync doesn't attempt (and skip) a decrypt
+  dozens of times against a partially-synced snapshot — it waits once, then
+  decrypts the newest backup exactly once. Configurable via `WA_SYNC_FOLDER`
+  (syncthing folder **id**, not label; default `whatsapp`), `WA_SYNC_URL`
+  (default `http://127.0.0.1:8384`), `WA_SYNC_TIMEOUT` (bounded wait in
+  seconds, default 900 = 15 min), `WA_SYNC_POLL` (poll interval, default 5s),
+  and `WA_SYNC_CONFIG` (override the syncthing `config.xml` path the API key
+  is read from; auto-detected from `~/.local/state/syncthing/` or
+  `~/.config/syncthing/` otherwise). The API key is read at runtime from that
+  config file and never copied elsewhere. If the REST API is unreachable
+  (syncthing not running) or the config/key can't be found, this logs a
+  warning (via `logger -s`, so it lands in the journal and stderr) and
+  proceeds anyway — the newer-than guard still protects against acting on a
+  stale file. A genuine timeout (still syncing past `WA_SYNC_TIMEOUT`) is the
+  one case that fails loudly: `logger -s` + nonzero exit, never a silent skip.
