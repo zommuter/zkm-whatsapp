@@ -24,6 +24,22 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
   - **Acceptance**: flagging only (never auto-merge identities — see core
     "name is not a UID" policy); proposal doc before implementation.
 
+- [ ] [INPUT — access] **stray `REVIEW.md` in the Syncthing inbox drop-zone.** A real `zkm index` run surfaced `inbox/whatsapp/74db2fc1dacb72d1/REVIEW.md` in `$ZKM_STORE` — `inbox/` is the Syncthing drop zone, not chat data, and the `74db2fc1…` leaf is a thread_id, so this looks like a misplaced relay/review artifact deposited where convert source files land. **Investigate:** what wrote a `REVIEW.md` under `inbox/whatsapp/<thread_id>/`, whether other such files exist, and whether it should be deleted, relocated to `chat/whatsapp/by-id/`, or gitignored. Not a code bug — a store-hygiene/provenance question. Filed 2026-06-29 (from the index-crash session). — (M3 relane 2026-07-11: ACCESS) <!-- id:c0a4 -->
+  - **Why INPUT — access**: needs a live look at the actual `$ZKM_STORE` contents (the
+    user's real inbox tree) to determine provenance — not reproducible/verifiable from
+    a worktree checkout alone.
+  - **Acceptance**: a written finding on what produced the file and whether other
+    instances exist, plus a decision (delete / relocate to `chat/whatsapp/by-id/` /
+    gitignore) executed on the live store.
+
+- [ ] [INPUT — meeting] **`--full-resweep` (D6)** — watermark-less re-sweep to heal pre-fix blanked bodies with persisted manifest text (frontmatter-schema-vocabulary follow-on). **/meeting candidate (2026-07-02 Fable recheck):** the 2026-06-13 "new flag" decision predates the W13 `reprocess()` hook (id:4b8e) — reconcile the mechanism (extend `reprocess()` vs a separate flag) and the heal SOURCE (pre-w6f manifests carry no `text`, so healing needs a DB re-query within backup retention, not manifest text) before promoting to ROADMAP. <!-- id:8d67 -->
+  - **Why HARD — meeting**: the mechanism (extend `reprocess()` vs. a separate flag)
+    and the heal source (DB re-query vs. manifest text) are both open design
+    questions that predate a later hook (id:4b8e) — needs reconciliation before
+    an executor can implement it.
+  - **Acceptance**: a design note resolving mechanism + heal source; ROADMAP item(s)
+    sized off it once decided.
+
 - [ ] [INPUT — meeting] live-store migration + zkm-stt path lockstep — (M3 relane 2026-07-11: MEETING) <!-- id:da9f -->
   - **Status 2026-06-26**: gate MET (id:058c + id:8040 both shipped) and tooling landed —
     `scripts/migrate_by_id.sh` (commit 8cadb6e): dry-run-by-default, idempotent flat→by-id
