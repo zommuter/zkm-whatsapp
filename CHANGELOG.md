@@ -6,3 +6,7 @@
      at integrate (id:e647) supplies the version. Started from now; history is NOT backfilled
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
+
+## 2026-08-11
+
+- handoff C1-C4: relay pointer v6→v11; resolved id:a006 P4 status roll-up; no new ROUTINE work (all items INPUT-gated), suite 72 pass/1 skip (id:a006)
