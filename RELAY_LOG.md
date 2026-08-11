@@ -222,3 +222,7 @@ reviewer: verified M3 owner-decided re-lane (da9f→INPUT-meeting, c0a4→INPUT-
 ## 2026-07-12 21:16 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
 
 Review clean: decrypt sync-gate verified (fails-loud timeout, graceful degrade, README lockstep); gaming-scan clean, 72 pass/1 pre-existing skip; lint/doctor/cross-ledger all clean; 3 open items all INPUT-meeting/hands, 0 routine.
+
+## 2026-08-11 14:46 — handoff (claude-opus-4-8, relay-loop)
+
+Handoff C1-C4: relay pointer refreshed v6→v11 (C1). C2: the sole "promote"-disposition TODO item id:a006 ("Relay: 5 open ROADMAP items — …") is a P4 status-as-task roll-up (todo-conversion-policies P4 names "Relay: N open ROADMAP items" as the canonical example) — it restated ROADMAP state (367f/bf12/8d67/c0a4/da9f, all already tracked as their own ROADMAP items) and rotted per the CLAUDE.md "status lives in TODO/ROADMAP, don't restate" rule. Resolved: dropped the checkbox from TODO.md, narrative preserved here. No new [ROUTINE] work exists to promote — the remaining ROADMAP items (367f/bf12/8d67 INPUT-meeting, c0a4 INPUT-access, da9f INPUT-meeting/hands) are all design/hands-gated, not executor-runnable. id:3b8a stays a surface item (its code seams id:058c by-id + id:8040 by-name already shipped and are green; remaining work = live-store migration da9f, already tracked) — left for the human filer per handoff policy, not filed here. No new RED tests (C3 no-op: no new ROUTINE items). No user-facing surface added (C4 skip). Suite green baseline: 72 pass / 1 skip. [id:a006,3b8a]
