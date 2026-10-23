@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.8.0 -- 2026-10-23
+
+- id:5a0f: re-minted zkm-whatsapp tokens 5e19->12d5 and cfd1->71bf; tests/test_ledger_tokens.py green, full suite 81 passed 1 skipped (id:5a0f)
+
 ## v0.7.1 -- 2026-10-23
 
 - handoff C1-C4: all 3 surface items settled (3b8a container-closed, 5a0f -> [ROUTINE] + 9-case RED spec, bf7c -> [INPUT - access]), da9f re-laned meeting->access, contract pointer v11->v26; 75 pass / 1 skip / 6 expected-red (id:3b8a,5a0f,bf7c,da9f)
