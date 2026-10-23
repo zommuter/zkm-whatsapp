@@ -90,6 +90,15 @@ uv run pytest
   Deleting `.zkm-state/zkm-whatsapp.json` is always safe.
 - **WAL tests can self-skip**: some SQLite builds checkpoint on close; WAL-specific
   tests detect that and `pytest.skip` — a skip there is not a failure.
+- **`uv run pytest` DOES NOT WORK in a relay worktree.** `pyproject.toml` resolves zkm as
+  `{ path = "../../", editable = true }`, i.e. relative to this checkout, which is only
+  correct at `~/src/zkm/plugins/zkm-whatsapp`. In a worktree under
+  `~/.cache/relay/worktrees/...` that path is not a Python project and `uv` fails before
+  collecting a single test (`Failed to generate package metadata for zkm`). Run the suite
+  with the main checkout's interpreter instead, from the worktree root, so the plugin
+  modules come from the worktree and zkm comes from the venv:
+  `~/src/zkm/plugins/zkm-whatsapp/.venv/bin/python -m pytest -q`. Do NOT "fix" this by
+  editing the editable path or by `uv sync`-ing inside the worktree.
 - **OS / tooling**: Manjaro — `pamac`, never `pacman -S`. Python via `uv` only.
 
 ## Schema compatibility note

@@ -71,8 +71,9 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
     token stays greppable. `RELAY_LOG.md`, `docs/`, `TODO.md`, `ROADMAP.md` and
     `CHANGELOG.md` are HISTORY or the work's own description: leave them verbatim.
   - **Tests**: `tests/test_ledger_tokens.py` (`# roadmap:5a0f`) -- currently RED
-  - **Done-check**: `uv run pytest tests/test_ledger_tokens.py` green, then full
-    `uv run pytest`
+  - **Done-check**: `~/src/zkm/plugins/zkm-whatsapp/.venv/bin/python -m pytest
+    tests/test_ledger_tokens.py` green, then the full suite the same way (`uv run
+    pytest` cannot resolve zkm from a relay worktree -- see CLAUDE.md Gotchas)
   - **Context**: the owner ruling is on `TODO.md` id:5a0f (routed:4ede, 2026-09-01):
     sibling-but-distinct work, NOT one thread, so no typed edge to zkm and the zkm side is
     left untouched. Both zkm-whatsapp sides are closed and archived, so re-minting here
