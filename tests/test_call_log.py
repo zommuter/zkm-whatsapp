@@ -1,13 +1,13 @@
-"""Red spec for id:5e19 — ingest WhatsApp's call_log into the per-chat-day transcript.
+"""Red spec for id:12d5 — ingest WhatsApp's call_log into the per-chat-day transcript.
 
-The plugin today reads only the ``message`` table; calls are dropped. id:5e19 renders each
+The plugin today reads only the ``message`` table; calls are dropped. id:12d5 renders each
 ``call_log`` row as a deterministic system-style line in the day file of the chat with that
 jid, with a manifest entry (``message_type: "call"``, keyed by ``call_id``) so it survives a
 day-file rewrite.
 
 Synthetic ``call_log`` schema is defined here (the W11a number-change precedent); the
-implementer confirms/maps the real columns against a decrypted msgstore.db. RED until id:5e19
-lands. See ROADMAP.md id:5e19. Assertions are substring/semantic (not exact wording — the
+implementer confirms/maps the real columns against a decrypted msgstore.db. RED until id:12d5
+lands. See ROADMAP.md id:12d5. Assertions are substring/semantic (not exact wording — the
 line format is a REVIEW_ME judgment call).
 """
 
@@ -98,7 +98,7 @@ def _manifest_entries(store: Path) -> list[dict]:
     return entries
 
 
-def test_connected_call_rendered(store: Path, tmp_path: Path):  # roadmap:5e19
+def test_connected_call_rendered(store: Path, tmp_path: Path):  # roadmap:12d5
     db = tmp_path / "calls.db"
     _make_db(db, with_call_log=True)
     convert(store, {"source_db": str(db), "owner_jid": OWNER_JID, "timezone": "Europe/Zurich"})
@@ -107,7 +107,7 @@ def test_connected_call_rendered(store: Path, tmp_path: Path):  # roadmap:5e19
     assert "call" in body and "video" in body, body
 
 
-def test_missed_call_rendered(store: Path, tmp_path: Path):  # roadmap:5e19
+def test_missed_call_rendered(store: Path, tmp_path: Path):  # roadmap:12d5
     db = tmp_path / "calls.db"
     _make_db(db, with_call_log=True)
     convert(store, {"source_db": str(db), "owner_jid": OWNER_JID, "timezone": "Europe/Zurich"})
@@ -115,7 +115,7 @@ def test_missed_call_rendered(store: Path, tmp_path: Path):  # roadmap:5e19
     assert "call" in body and "missed" in body, body
 
 
-def test_call_manifest_entry_message_type(store: Path, tmp_path: Path):  # roadmap:5e19
+def test_call_manifest_entry_message_type(store: Path, tmp_path: Path):  # roadmap:12d5
     db = tmp_path / "calls.db"
     _make_db(db, with_call_log=True)
     convert(store, {"source_db": str(db), "owner_jid": OWNER_JID, "timezone": "Europe/Zurich"})
@@ -126,7 +126,7 @@ def test_call_manifest_entry_message_type(store: Path, tmp_path: Path):  # roadm
     assert CONNECTED_CALL_ID in ids, ids
 
 
-def test_no_call_log_table_is_harmless(store: Path, tmp_path: Path):  # roadmap:5e19
+def test_no_call_log_table_is_harmless(store: Path, tmp_path: Path):  # roadmap:12d5
     # regression-guard (passes today): a DB without call_log converts normally, no call lines.
     db = tmp_path / "nocalls.db"
     _make_db(db, with_call_log=False)

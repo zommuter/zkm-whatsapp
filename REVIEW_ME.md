@@ -3,9 +3,9 @@
 Judgment calls encoded in red tests — confirm or correct the interpretation.
 Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
 
-## id:5e19 — call line wording
+## id:12d5 — call line wording
 
-Current rendered body line format (roadmap:5e19):
+Current rendered body line format (roadmap:12d5):
 
 ```
 «call: incoming voice, missed»

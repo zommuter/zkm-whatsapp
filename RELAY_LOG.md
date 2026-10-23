@@ -234,3 +234,9 @@ handoff C1-C4: relay pointer v6→v11; resolved id:a006 P4 status roll-up; no ne
 ## 2026-10-23 14:50 -- handoff (claude-opus-5, fable-standin, relay-loop)
 
 handoff C1-C4: all 3 surface items settled (3b8a container-closed, 5a0f -> [ROUTINE] + 9-case RED spec, bf7c -> [INPUT - access]), da9f re-laned meeting->access, contract pointer v11->v26; 75 pass / 1 skip / 6 expected-red [id:3b8a,5a0f,bf7c,da9f]
+
+## 2026-10-23 -- executor (sonnet)
+
+Worked id:5a0f -- re-minted the two zkm-homonym tokens: 5e19 -> 12d5 (call-log ingest) and cfd1 -> 71bf (message_type rename) in ROADMAP.archive.md, ARCHITECTURE.md, REVIEW_ME.md, convert.py and tests; zkm-side citations now carry `~/src/zkm/TODO.md`; provenance clauses added. 81 passed, 1 skipped.
+refactor: none needed -- token rename only.
+Friction: none.

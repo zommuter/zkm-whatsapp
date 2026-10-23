@@ -117,13 +117,13 @@ broader than the original media-only observation). Fixed in the w6f turn.
   `~/src/zkm/TODO.md` id:8d67. The conditional-pattern write-up belongs in core
   `plugin-spec.md` (tracked there).
 
-## Manifest `status:` vs `message_type:` (id:cfd1, owner decision 2026-06-13)
+## Manifest `status:` vs `message_type:` (id:71bf, owner decision 2026-06-13)
 
 `status:` is **core-owned** — reserved for the iCal lifecycle enum used by zkm-calendar.
 W11a's number-change entries once wrote `status: system`, which collided with that enum.
 Per the frontmatter-schema meeting the WhatsApp system-event marker moved to a
 messaging-namespaced field `message_type: system` (`convert.py:_render_file`); the
-`«number change»` body rendering is unchanged. Shipped here as id:cfd1 (archived).
+`«number change»` body rendering is unchanged. Shipped here as id:71bf (archived).
 The cross-plugin D2/D3 namespacing + `messaging-spec.md` reconciliation is a separate,
 still-open core item (`~/src/zkm/TODO.md` id:cfd1) and is NOT this repo's work --
 the two tokens are siblings, not one thread (owner ruling 2026-09-01, routed:4ede).
@@ -192,7 +192,7 @@ Both shell out to existing agents; output is validated as exactly 64 hex chars.
 - Module is named `keysource.py`, NOT `secrets.py` — the plugin dir is inserted into
   `sys.path`, so a `secrets.py` would shadow the stdlib module.
 
-## Call log ingest (id:5e19)
+## Call log ingest (id:12d5)
 
 `call_log` is probed via `_table_exists` (same pattern as `message_quoted`). Absent
 table → behaviour unchanged. When present, rows are queried with the same watermark and
@@ -210,12 +210,12 @@ merged into the per-day per-chat stream (sorted by `(timestamp, call_id)`).
 | `duration`  | INTEGER | call duration in **seconds**; 0 means not connected (missed/declined) |
 
 **Dedup**: `call_id` (not `key_id` — calls use a different protocol ID space).
-**Manifest**: `message_type: "call"` (messaging-namespaced per roadmap:cfd1), plus
+**Manifest**: `message_type: "call"` (messaging-namespaced per roadmap:71bf), plus
 `call: {direction, kind, duration}` for reconstitution, plus `call_id` for identification.
 **Reconstitution**: `_reconstitute` detects `message_type == "call"` and returns a
 call-shaped dict so day-file rewrites preserve call lines.
 
-**REVIEW_ME**: the exact rendered wording is a judgment call — see REVIEW_ME.md id:5e19.
+**REVIEW_ME**: the exact rendered wording is a judgment call — see REVIEW_ME.md id:12d5.
 
 ## Determinism contract
 

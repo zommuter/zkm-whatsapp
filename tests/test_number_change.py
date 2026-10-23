@@ -96,7 +96,7 @@ def test_number_change_manifest_entry(tmp_path: Path):  # roadmap:w11 roadmap:w1
     convert(store, config)
     manifest = _footer_manifest(_day_file(store))  # manifest now lives in footer (id:767e)
     entry = next(m for m in manifest if m["key_id"] == NC_KEY_ID)
-    # message_type: system is the messaging-namespaced marker (roadmap:cfd1).
+    # message_type: system is the messaging-namespaced marker (roadmap:71bf).
     assert entry["message_type"] == "system"
     # status: must not be "system" — it is core-owned (iCal lifecycle enum).
     assert entry.get("status") != "system"

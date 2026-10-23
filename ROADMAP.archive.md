@@ -56,7 +56,8 @@
   - **Context**: `convert.py:_query_messages` (add probed LEFT JOIN), `_render_file`,
     `_reconstitute`. Synthetic schema defined in the test file. Relates to entity
     alias linking (Phase 4) — emit nothing entity-shaped yet.
-- [x] W11a-fix: rename manifest `status: system` → `message_type: system` [ROUTINE] <!-- id:cfd1 -->
+- [x] W11a-fix: rename manifest `status: system` → `message_type: system` [ROUTINE] <!-- id:71bf -->
+  - re-minted from cfd1 on 2026-10-23 (routed:4ede): the old token collided with zkm's distinct cfd1.
   - **Why reopened**: 2026-06-13 owner review decision (frontmatter-schema mtg) on the
     W11a REVIEW_ME box. The `«number change»` rendering is accepted, but the chosen
     `status: system` manifest value collides with the core-owned iCal lifecycle `status:`
@@ -75,7 +76,7 @@
   - **Context**: central-ledger counterpart is `~/src/zkm/TODO.md` id:cfd1 (the
     cross-plugin D2/D3 schema-namespacing item, which also reconciles
     `messaging-spec.md`). This roadmap item is the zkm-whatsapp slice only; the
-    `messaging-spec.md` reconciliation lives in the zkm core repo under id:cfd1.
+    `messaging-spec.md` reconciliation lives in the zkm core repo (`~/src/zkm/TODO.md` id:cfd1).
 - [x] W-key: resolve WhatsApp backup key from Bitwarden CLI or OS keyring [HARD — strong model] <!-- id:w-key -->
   - **Done**: 2026-06-12 relay handoff C5 — `keysource.py` + pilot `--key-source` +
     `plugin.yaml` `backup_key_source`; 12 hermetic tests in `tests/test_keysource.py`
@@ -227,8 +228,9 @@
   - **Context**: new pure helpers `_chat_label(...)` / `_chat_leaf(...)` (unit-testable) +
     `_regenerate_name_view(store_path)` called at the end of `convert()`. Reuse the `by-id/`
     path prefix from id:058c. chat_name/participants are already in frontmatter to derive from.
-- [x] call-log ingest: render WhatsApp calls into the per-chat-day transcript [ROUTINE] <!-- id:5e19 -->
-  - **Done** 2026-06-25 (e1ccadc), verified review: probed `call_log`, calls render + `message_type:"call"` manifest (dedup via `_manifest_dedup_key`, rebuilt by `_reconstitute`); REVIEW_ME box added for line wording; ARCHITECTURE documents the real column mapping. **NOTE (whatsapp ingest only)**: the cross-cutting call/voice-event *rendering convention* for `messaging-spec.md` (telegram/signal/threema) is the remaining half of zkm-core id:5e19 — NOT closed by this.
+- [x] call-log ingest: render WhatsApp calls into the per-chat-day transcript [ROUTINE] <!-- id:12d5 -->
+  - re-minted from 5e19 on 2026-10-23 (routed:4ede): the old token collided with zkm's distinct 5e19.
+  - **Done** 2026-06-25 (e1ccadc), verified review: probed `call_log`, calls render + `message_type:"call"` manifest (dedup via `_manifest_dedup_key`, rebuilt by `_reconstitute`); REVIEW_ME box added for line wording; ARCHITECTURE documents the real column mapping. **NOTE (whatsapp ingest only)**: the cross-cutting call/voice-event *rendering convention* for `messaging-spec.md` (telegram/signal/threema) is the remaining half of zkm-core `~/src/zkm/TODO.md` id:5e19 — NOT closed by this.
   - Central-ledger counterpart `~/src/zkm/TODO.md` id:5e19 (W call-log ingest). The plugin
     today reads only `message` (+quoted/media/number-change); the `call_log` table is untouched.
   - **Acceptance**: probe `call_log` via `_table_exists` (same pattern as `message_quoted` /
@@ -238,7 +240,7 @@
     `from_me`), **kind** (voice/video from `video_call`), and **duration-or-missed**
     (`duration` seconds; a not-connected call → "missed"). The manifest entry is keyed by the
     call's stable id (`call_id`), carries `message_type: "call"` (messaging-namespaced, NOT
-    `status:` — roadmap:cfd1) plus `call: {direction, kind, duration}` so the line survives a
+    `status:` — roadmap:71bf) plus `call: {direction, kind, duration}` so the line survives a
     day-file rewrite (`_reconstitute` rebuilds it). Calls merge into the per-day message
     stream sorted by `(timestamp, id)`; dedup on `call_id`. Absent `call_log` table →
     behaviour unchanged. Determinism preserved (identical re-run returns `[]`). The exact
@@ -248,7 +250,7 @@
     *ingest* only.
   - **Tests**: `tests/test_call_log.py` — `test_connected_call_rendered`,
     `test_missed_call_rendered`, `test_call_manifest_entry_message_type` (RED) +
-    `test_no_call_log_table_is_harmless` (green regression guard) — all `# roadmap:5e19`.
+    `test_no_call_log_table_is_harmless` (green regression guard) — all `# roadmap:12d5`.
     Synthetic `call_log` schema is defined in the test (the W11a number-change precedent);
     the implementer confirms/maps the REAL columns against a decrypted msgstore.db and
     documents the mapping in ARCHITECTURE.md (`call_result`/`video_call`/`duration` semantics).

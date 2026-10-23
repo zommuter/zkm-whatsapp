@@ -417,7 +417,7 @@ def _group_participants(
 def _manifest_dedup_key(entry: dict) -> str | None:
     """Return the dedup key for a manifest entry.
 
-    Regular messages use ``key_id``; call entries (id:5e19) use ``call_id`` as
+    Regular messages use ``key_id``; call entries (id:12d5) use ``call_id`` as
     the manifest-level stable identifier.  Both are stored under ``key_id`` in
     the dict so existing dedup logic works uniformly, but calls also carry
     ``call_id`` for explicit identification in the manifest YAML.
@@ -428,7 +428,7 @@ def _manifest_dedup_key(entry: dict) -> str | None:
 def _load_existing_manifest(path: Path) -> dict[str, dict]:
     """Return {dedup_key: manifest_entry} from an existing day file, or {} if missing.
 
-    Dedup key = ``key_id`` for messages, ``call_id`` for call entries (id:5e19).
+    Dedup key = ``key_id`` for messages, ``call_id`` for call entries (id:12d5).
 
     Reads the end-of-file ``<!-- zkm:manifest ... -->`` footer first (id:767e).
     Falls back to the frontmatter ``messages:`` block for pre-767e files so they
@@ -496,7 +496,7 @@ def _render_file(
         nc = m.get("number_change")
         call_info = m.get("call")
         if call_info:
-            # Call entry (id:5e19): messaging-namespaced message_type, keyed by call_id.
+            # Call entry (id:12d5): messaging-namespaced message_type, keyed by call_id.
             entry = {
                 "call_id": m["call_id"],
                 "timestamp": m["ts"].isoformat(),
@@ -522,7 +522,7 @@ def _render_file(
             }
             if nc:
                 # Persist message_type + number_change so reconstitution rebuilds the system line.
-                # message_type: system is messaging-namespaced; status: stays core-owned (roadmap:cfd1).
+                # message_type: system is messaging-namespaced; status: stays core-owned (roadmap:71bf).
                 entry["message_type"] = "system"
                 entry["number_change"] = {"old": nc["old"], "new": nc["new"]}
             else:
@@ -568,7 +568,7 @@ def _render_file(
         nc = m.get("number_change")
         call_info = m.get("call")
         if call_info:
-            # Call line (id:5e19). Wording is a REVIEW_ME judgment call.
+            # Call line (id:12d5). Wording is a REVIEW_ME judgment call.
             direction = call_info["direction"]   # incoming / outgoing
             kind = call_info["kind"]             # voice / video
             duration = call_info["duration"]
@@ -755,7 +755,7 @@ def convert(
             if ts_ms > max_ts_ms:
                 max_ts_ms = ts_ms
 
-        # Merge call_log rows into the per-day stream (id:5e19).
+        # Merge call_log rows into the per-day stream (id:12d5).
         call_rows = _query_calls(con, watermark_ms, jid_map, owner_jid, tz)
         for call_dict in call_rows:
             chat_jid = call_dict.pop("chat_jid")  # consumed here; not in message shape
@@ -1085,7 +1085,7 @@ def _reconstitute(entry: dict, tz: TzInfo, *, thread_id: str | None = None) -> d
     Handles three entry shapes:
     - Regular messages: ``key_id``, ``status``, optional ``text``/``quoted_key_id``/``media``
     - System events (id:w11): ``message_type: system``, ``number_change``
-    - Call entries (id:5e19): ``call_id``, ``message_type: call``, ``call: {direction, kind, duration}``
+    - Call entries (id:12d5): ``call_id``, ``message_type: call``, ``call: {direction, kind, duration}``
 
     Old entries without new keys load without error (bodies stay blank).
     Pass ``thread_id`` to enable re-derivation of ``cas_rel`` for media entries.
@@ -1093,7 +1093,7 @@ def _reconstitute(entry: dict, tz: TzInfo, *, thread_id: str | None = None) -> d
     ts = datetime.fromisoformat(entry["timestamp"]).astimezone(tz)
     message_type = entry.get("message_type")
 
-    # Call entry (id:5e19): keyed by call_id, carries message_type: call.
+    # Call entry (id:12d5): keyed by call_id, carries message_type: call.
     if message_type == "call":
         call_id = entry["call_id"]
         call_info = entry.get("call", {})
@@ -1116,7 +1116,7 @@ def _reconstitute(entry: dict, tz: TzInfo, *, thread_id: str | None = None) -> d
 
     status = entry.get("status", "sent")
     revoked = status == "revoked"
-    # Detect system events via message_type (roadmap:cfd1; avoids colliding with core status: enum).
+    # Detect system events via message_type (roadmap:71bf; avoids colliding with core status: enum).
     is_system = message_type == "system"
 
     # Recover number_change data for system events (roadmap:w11).
