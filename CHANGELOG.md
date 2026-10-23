@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.8.1 -- 2026-10-23
+
+- review: id:5a0f/12d5/71bf/3b8a verified green; fixed the id:5a0f spec that archive-done.sh turned red (path-keyed scope -> own-block exemption, 9fba321); 81 pass/1 skip + ruff clean, bdd tier @manual-only (skip recorded); 0 ROUTINE open (id:5a0f,12d5,71bf,3b8a)
+
 ## v0.8.0 -- 2026-10-23
 
 - id:5a0f: re-minted zkm-whatsapp tokens 5e19->12d5 and cfd1->71bf; tests/test_ledger_tokens.py green, full suite 81 passed 1 skipped (id:5a0f)
