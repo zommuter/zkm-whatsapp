@@ -19,7 +19,20 @@ uv sync --extra dev          # dev env; zkm core resolved as editable ../../
 uv run pytest                # full suite (hermetic — synthetic SQLite fixtures, no network)
 uv run pytest -k <expr>      # one test / one roadmap item's done-check
 uv run ruff check <files>    # lint (E, F, I, UP; line-length 100) — keep YOUR files clean
+zkm convert whatsapp         # the plugin's only user-facing entry point
+zkm convert whatsapp --reprocess-all   # surgical media backfill (reprocess(); see ARCHITECTURE.md)
 ```
+
+There is no build step and no in-repo version manifest bump ritual beyond
+`pyproject.toml` (`version`), which only the relay reviewer touches.
+
+## Scripts (not part of `convert()`)
+
+| path | role |
+|---|---|
+| `scripts/wa_decrypt_pilot.py` | fetch-role pilot: `.crypt15` → plain `msgstore.db`; key via `keysource.py` schemes |
+| `scripts/migrate_by_id.sh` | one-time flat → `by-id/` store migration; dry-run by default, idempotent, pauses/resumes the systemd trigger (the live `--apply` run is ROADMAP id:da9f) |
+| `scripts/systemd/` | `--user` `.path` + `oneshot` units + `flock`'d wrapper for automated ingest (see its README) |
 
 ## Architecture
 
@@ -109,7 +122,7 @@ messages from the main DB and backups collapse on `key_id` automatically.
 **Automatic multi-source iteration** is deferred. Trigger: a concrete need to recover messages
 absent from the current `msgstore.db` (e.g. after a phone wipe / re-install gap).
 
-## Relay contract <!-- relay-executor contract v11 -->
+## Relay contract <!-- relay-executor contract v26 -->
 
 This repo is managed by a reviewer/executor relay. Load `/relay executor` before
 working on any item, then follow its rules exactly.
