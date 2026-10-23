@@ -240,3 +240,7 @@ handoff C1-C4: all 3 surface items settled (3b8a container-closed, 5a0f -> [ROUT
 Worked id:5a0f -- re-minted the two zkm-homonym tokens: 5e19 -> 12d5 (call-log ingest) and cfd1 -> 71bf (message_type rename) in ROADMAP.archive.md, ARCHITECTURE.md, REVIEW_ME.md, convert.py and tests; zkm-side citations now carry `~/src/zkm/TODO.md`; provenance clauses added. 81 passed, 1 skipped.
 refactor: none needed -- token rename only.
 Friction: none.
+
+## 2026-10-23 15:19 -- executor (sonnet, relay-loop)
+
+id:5a0f: re-minted zkm-whatsapp tokens 5e19->12d5 and cfd1->71bf; tests/test_ledger_tokens.py green, full suite 81 passed 1 skipped [id:5a0f]
