@@ -42,3 +42,24 @@ Feature: WhatsApp backup ingestion end-to-end
     And an unchanged crypt15 (same checksum) triggers nothing
     And a failed decryption surfaces in the journal without retry-looping
     And a Syncthing burst firing the service many times in one second stays a no-op (StartLimitIntervalSec=0; the watcher survives)
+
+  @manual
+  Scenario: One-time flat -> by-id store migration (roadmap:da9f)
+    Given a ~/knowledge store whose transcripts still live at chat/whatsapp/<thread_id>/
+    And the zkm-stt by-id path change landed FIRST, so voice notes neither skip nor double-transcribe
+    When I run "scripts/migrate_by_id.sh" with no arguments
+    Then it reports the planned "git mv" set and changes nothing (dry run is the default)
+    When I re-run it with "--apply"
+    Then every transcript sits at chat/whatsapp/by-id/<thread_id>/<day>.md with its git history followed
+    And the systemd decrypt trigger was paused for the move and resumed afterwards
+    And a following "zkm convert whatsapp" regenerates chat/whatsapp/by-name/ and writes no transcript
+    And zkm-stt still resolves voicemail-transcript CAS paths against the new by-id/ root
+
+  @manual
+  Scenario: Media backfill into day-files ingested before media_root was set
+    Given day-files carrying bare "[media: <mime>]" placeholders and media_root now configured
+    When I run "zkm convert whatsapp --reprocess-all"
+    Then each placeholder gains its CAS object and the manifest media: entry gains mime + sha256
+    And message text, reply prefixes and every other line are byte-identical to before
+    And a second --reprocess-all run changes nothing (idempotent)
+    And the same command with media_root unset warns and changes nothing

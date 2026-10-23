@@ -32,3 +32,50 @@ not cleanly apply. Decide: either (a) confirm the gate is external-event and lea
 untyped (accept the advisory), or (b) mint a typed edge/marker if you want the scan to go
 quiet. No code action; design-lane item, not executor work.
 
+
+## id:5a0f -- how far does the token re-mint reach?
+
+`tests/test_ledger_tokens.py` encodes ONE reading of routed:4ede's "mint FRESH ids": the
+two archived items get new tokens, every LIVE reference in this repo is re-pointed
+(ARCHITECTURE.md, REVIEW_ME.md, convert.py comments, the `# roadmap:` markers in
+tests/test_call_log.py and tests/test_number_change.py), while `RELAY_LOG.md` and
+`docs/meeting-notes/` keep the old token verbatim as history, and a `re-minted from <old>`
+clause stays on each archived item so the old token remains greppable.
+
+Two defensible alternatives it rules out:
+1. **Markers only** -- rename just the two own-id markers (the `id:XXXX` HTML comments) and leave every
+   prose/code reference pointing at a token nothing owns. Cheapest, and it does satisfy
+   the fleet tracker, but it makes the code un-traceable to its item.
+2. **Everything, history included** -- rewrite RELAY_LOG.md and the meeting notes too.
+   Tidier greps, but it falsifies the record: those entries were written under the old
+   token, and RELAY_LOG.md is append-only by `.gitattributes`.
+
+Decide whether the middle reading is right before an executor runs it; the test is the
+spec, so correcting the box means correcting the test.
+
+## id:bf7c -- keep the checkpoint-tag migration whole on the owner lane, or split it?
+
+Filed `[INPUT - access]` on the judgment that it cannot be split usefully. The reasoning,
+so you can overrule it: the local half (`ckpt-migrate.sh --apply`) does not touch tracked
+files at all, it rewrites REFS -- and a relay worktree SHARES `.git` with the main
+checkout, so an executor running it would mutate the live ref namespace of a repo that a
+relay run is working, outside any merge. The remote half (`git push github --delete`) is
+a push, which children never do, and `github` is public so the script refuses it outright.
+
+Alternative: split it into a `[MECHANICAL]` local migration (daemon-run, outside a
+worktree) plus an `[INPUT - access]` remote-deletion residue. That is cheap for you only
+if the local half is worth automating for one repo; the item is pure hygiene (relay
+readers already handle both namespaces), so it was left whole.
+
+## id:3b8a -- ticked as a DECOMPOSED container, not as finished work
+
+C2 closed `3b8a` (human-readable chat paths) with `[x]` + `@container` + a
+`children:058c,8040,da9f` edge rather than leaving it open. It had sat `surface` (untagged)
+for months and was re-asking for a lane it does not need: seams id:058c and id:8040 are
+closed and archived, the live-store run is id:da9f, and the `messaging-spec.md` lock is a
+zkm-core item. Nothing in its body was unrepresented by a seam.
+
+If you read the parent box as "the user can browse chats by name in the real store", that
+is NOT true yet and the open seam is id:da9f -- say so and the parent can be reopened with
+the container marker alone (untick, keep `@container`), which also keeps it out of the
+backlog scans.

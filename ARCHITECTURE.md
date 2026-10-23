@@ -45,7 +45,8 @@ Output is `chat/whatsapp/by-id/<thread_id>/<YYYY-MM-DD>.md` (the `by-id/` canoni
 
 Meeting `~/src/zkm/docs/meeting-notes/2026-06-25-1536-human-readable-chat-folder-names.md`.
 Shipped 2026-06-25 (seams id:058c canonical move + id:8040 name view). The live `~/knowledge`
-store migration + zkm-stt path lockstep remains the `[HARD — hands]` seam id:da9f. The layout:
+store migration + zkm-stt path lockstep is tracked separately as id:da9f (see `ROADMAP.md`
+for its current lane and status). The layout:
 
 - **Canonical** stays the opaque `thread_id` but moves under a `by-id/` subdir:
   `chat/whatsapp/by-id/<thread_id>/<YYYY-MM-DD>.md` (+ `…/by-id/<thread_id>/originals/_objects/…`).
@@ -69,7 +70,7 @@ store migration + zkm-stt path lockstep remains the `[HARD — hands]` seam id:d
   (already captured, id:w11) is the future hook.
 - **Cross-repo**: the `messaging-spec.md` layout change (Telegram/Signal/Threema inherit)
   lives in the zkm core repo; the live `~/knowledge` store migration + zkm-stt path lockstep
-  is the `[HARD — hands]` seam id:da9f.
+  is seam id:da9f (tracked in `ROADMAP.md`).
 
 ## Identity: key_id everywhere
 
@@ -119,11 +120,13 @@ broader than the original media-only observation). Fixed in the w6f turn.
 ## Manifest `status:` vs `message_type:` (id:cfd1, owner decision 2026-06-13)
 
 `status:` is **core-owned** — reserved for the iCal lifecycle enum used by zkm-calendar.
-The W11a number-change feature currently writes `status: system`, which collides with
-that enum. Per the frontmatter-schema meeting, the WhatsApp system-event marker moves to
-a messaging-namespaced field `message_type: system` (the `«number change»` body rendering
-is unchanged). Open ROADMAP item id:cfd1 mirrors central `~/src/zkm/TODO.md` id:cfd1
-(cross-plugin D2/D3 namespacing + `messaging-spec.md` reconciliation).
+W11a's number-change entries once wrote `status: system`, which collided with that enum.
+Per the frontmatter-schema meeting the WhatsApp system-event marker moved to a
+messaging-namespaced field `message_type: system` (`convert.py:_render_file`); the
+`«number change»` body rendering is unchanged. Shipped here as id:cfd1 (archived).
+The cross-plugin D2/D3 namespacing + `messaging-spec.md` reconciliation is a separate,
+still-open core item (`~/src/zkm/TODO.md` id:cfd1) and is NOT this repo's work --
+the two tokens are siblings, not one thread (owner ruling 2026-09-01, routed:4ede).
 
 ## Media: CAS + inbox symlink + sidecar (W6)
 
