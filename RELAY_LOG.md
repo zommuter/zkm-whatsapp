@@ -244,3 +244,30 @@ Friction: none.
 ## 2026-10-23 15:19 -- executor (sonnet, relay-loop)
 
 id:5a0f: re-minted zkm-whatsapp tokens 5e19->12d5 and cfd1->71bf; tests/test_ledger_tokens.py green, full suite 81 passed 1 skipped [id:5a0f]
+
+## 2026-10-23 16:30 -- reviewer (claude-opus-5, relay-loop)
+
+Audited relay-ckpt-20260811-1504..86237af0 (19 commits). gaming-scan, provenance markers and
+friction/refactor lines all clean; the id:5a0f diff is comment- and docs-only token renames with
+ZERO assertion changes in tests/test_call_log.py and tests/test_number_change.py, so no
+resurrection case arises. Verified green: id:5a0f, id:12d5, id:71bf (12d5/71bf are re-mints of
+already-shipped cfd1/5e19, not fresh closes). id:3b8a confirmed as a container tick whose one
+open seam is id:da9f. Over-reach (2d): id:5a0f cites the routed:4ede owner ruling of 2026-09-01
+and the diff is a strict match -- both zkm-whatsapp sides re-minted, the zkm side untouched.
+Found and fixed ONE real regression the executor did not cause: `tests/test_ledger_tokens.py`
+scoped ROADMAP.md out and ROADMAP.archive.md in; `archive-done.sh` (ea66f61) then moved the
+closed id:5a0f item -- whose acceptance necessarily names 5e19/cfd1 -- into the in-scope file,
+and the suite went 81 pass/1 skip at the executor's 0e5b26c to 2 failed/79 passed at digest-head.
+The exemption now follows the item's own BLOCK, keyed by title (9fba321); a negative control
+(injected `roadmap:5e19` in ARCHITECTURE.md) confirms the guard still fires elsewhere. Doctrine
+routed to dotclaude-skills as routed:a04f.
+Tiers: pytest 81 passed / 1 skipped (documented WAL self-skip) + ruff clean.
+SKIPPED-TIER: bdd -- features/ holds @manual scenarios only, no step implementations and no
+behave in the venv; the 8-scenario checklist stays a human journey and no item's done-check
+rests on it.
+Re-derivation: no ROUTINE work exists -- all 6 open ROADMAP items are [INPUT - meeting] or
+[INPUT - access], so routine_open=0. 5b: nothing unqualified; id:bf7c (NEW-OPEN in both ledgers)
+arrived already laned [INPUT - access] with acceptance + done-check, and id:367f/id:bf12 only
+gained lane tags. Boxed the 12 new relay-doctor findings as ONE box (all TODO.md prose-length on
+5 lines; the grammar ratchet is baseline-less here, persisting id:ddb9). bump_level=patch --
+every close in the window is internal (ledger tokens, container tick, docs).

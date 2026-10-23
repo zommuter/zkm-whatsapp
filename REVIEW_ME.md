@@ -80,4 +80,19 @@ is NOT true yet and the open seam is id:da9f -- say so and the parent can be reo
 the container marker alone (untick, keep `@container`), which also keeps it out of the
 backlog scans.
 
+## TODO.md prose-length findings -- the ratchet has no baseline here (review 2026-10-23)
+
+- [ ] **12 NEW relay-doctor findings, all one class: TODO.md item prose over the 500-char
+  budget on 5 lines -- id:3b8a (406-char title), id:367f (286), id:bf12 (321), id:5a0f
+  (878, 955 chars unshrinkable), id:bf7c (1189, 1284 unshrinkable).** Not a regression from
+  this window's work: each line was *rewritten* this window (lane tags added, two items
+  ingested from the cross-project inbox), and `todo-conformance.sh`'s grammar ratchet is
+  INERT in this repo (persisting id:ddb9 -- no baseline), so every rewritten long-prose item
+  reports as a NEW shape finding. The id:55f6 line-shrink mechanism (`docs/ledger-notes/<id>.md`
+  + `tools/ledger-shrink.py`) is not installed here, and the two biggest lines are
+  `length-unshrinkable` -- the shrinker would refuse them -- so there is no safe auto-fix.
+  Decide: adopt the shrink mechanism for this repo, baseline the ratchet as-is, or accept
+  these as advisory. See them with
+  `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"`. No code action.
+
 - [ ] **86 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:c0a4, id:2d17, id:4b8e, id:8d67, id:95b7, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:678e; 64 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
