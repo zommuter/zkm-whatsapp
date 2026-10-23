@@ -56,31 +56,6 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
   - **Why INPUT - access**: live user-store mutation + a cross-repo (zkm-stt) dependency that
     must be coordinated; no red test (verified by the migration journey, not a unit test).
 
-- [x] [ROUTINE] re-mint this repo's two zkm-homonym ledger tokens <!-- id:5a0f -->
-  - **Acceptance**: this repo's two ARCHIVED items in `ROADMAP.archive.md` -- "call-log
-    ingest: render WhatsApp calls into the per-chat-day transcript" (today `id:5e19`) and
-    "W11a-fix: rename manifest `status: system` -> `message_type: system`" (today
-    `id:cfd1`) -- each carry a FRESH 4-hex own-id marker, minted with
-    `~/.claude/skills/meeting/append.sh new-id .` (mint it, never invent one), and every
-    LIVE reference in this repo to the old token points at the new one: `ARCHITECTURE.md`,
-    `REVIEW_ME.md`, `convert.py` comments, and the `# roadmap:` markers plus module
-    docstring in `tests/test_call_log.py` / `tests/test_number_change.py`. Two kinds of
-    occurrence STAY: a line citing the zkm side (`~/src/zkm/TODO.md id:5e19` / `id:cfd1`)
-    is a different item and must not be rewritten, and each archived item gains a
-    `re-minted from <old> on <YYYY-MM-DD> (routed:4ede)` provenance clause so the old
-    token stays greppable. `RELAY_LOG.md`, `docs/`, `TODO.md`, `ROADMAP.md` and
-    `CHANGELOG.md` are HISTORY or the work's own description: leave them verbatim.
-  - **Tests**: `tests/test_ledger_tokens.py` (`# roadmap:5a0f`) -- currently RED
-  - **Done-check**: `~/src/zkm/plugins/zkm-whatsapp/.venv/bin/python -m pytest
-    tests/test_ledger_tokens.py` green, then the full suite the same way (`uv run
-    pytest` cannot resolve zkm from a relay worktree -- see CLAUDE.md Gotchas)
-  - **Context**: the owner ruling is on `TODO.md` id:5a0f (routed:4ede, 2026-09-01):
-    sibling-but-distinct work, NOT one thread, so no typed edge to zkm and the zkm side is
-    left untouched. Both zkm-whatsapp sides are closed and archived, so re-minting here
-    disturbs no live work. Why it matters: one token naming two different items across
-    repos is a class-A homonym and blocks the fleet tracker import
-    (dotclaude-skills id:cb22).
-
 - [ ] [INPUT - access] migrate this repo's 33 legacy relay checkpoint tags out of `refs/tags` <!-- id:bf7c -->
   - **Why INPUT - access**: the local half is a script run, but completion requires
     DELETING tags on the `github` remote, i.e. a push. Relay children never push, and
