@@ -230,3 +230,7 @@ Handoff C1-C4: relay pointer refreshed v6→v11 (C1). C2: the sole "promote"-dis
 ## 2026-08-11 15:04 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
 
 handoff C1-C4: relay pointer v6→v11; resolved id:a006 P4 status roll-up; no new ROUTINE work (all items INPUT-gated), suite 72 pass/1 skip [id:a006]
+
+## 2026-10-23 14:50 -- handoff (claude-opus-5, fable-standin, relay-loop)
+
+handoff C1-C4: all 3 surface items settled (3b8a container-closed, 5a0f -> [ROUTINE] + 9-case RED spec, bf7c -> [INPUT - access]), da9f re-laned meeting->access, contract pointer v11->v26; 75 pass / 1 skip / 6 expected-red [id:3b8a,5a0f,bf7c,da9f]
