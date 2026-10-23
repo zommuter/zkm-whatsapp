@@ -271,3 +271,7 @@ arrived already laned [INPUT - access] with acceptance + done-check, and id:367f
 gained lane tags. Boxed the 12 new relay-doctor findings as ONE box (all TODO.md prose-length on
 5 lines; the grammar ratchet is baseline-less here, persisting id:ddb9). bump_level=patch --
 every close in the window is internal (ledger tokens, container tick, docs).
+
+## 2026-10-23 16:20 -- reviewer (claude-opus-5, fable-standin, relay-loop)
+
+review: id:5a0f/12d5/71bf/3b8a verified green; fixed the id:5a0f spec that archive-done.sh turned red (path-keyed scope -> own-block exemption, 9fba321); 81 pass/1 skip + ruff clean, bdd tier @manual-only (skip recorded); 0 ROUTINE open [id:5a0f,12d5,71bf,3b8a]
