@@ -23,8 +23,16 @@ Scope, by file class:
   under the token at the time), ``TODO.md`` / ``ROADMAP.md`` (they describe THIS item
   and must name the old tokens), ``*.archive.md`` other than ROADMAP's,
   ``CHANGELOG.md``, ``uv.lock``.
-* ALLOWED ANYWHERE: a line citing the zkm side (it contains ``zkm/TODO.md``), and a
-  ``re-minted from`` provenance clause.
+* ALLOWED ANYWHERE: a line citing the zkm side (it contains ``zkm/TODO.md``), a
+  ``re-minted from`` provenance clause, and id:5a0f's OWN item block wherever it lives.
+
+Why that last exemption is keyed to the block and not to a path (reviewer, 2026-10-23):
+id:5a0f's acceptance text has to name ``5e19`` and ``cfd1`` -- that IS the work. The
+list above exempted ``ROADMAP.md`` for exactly that reason, but ``archive-done.sh``
+MOVES a closed item into ``ROADMAP.archive.md``, which is in scope, so the relay's own
+archive hop turned this spec red two commits after the executor left it green (measured:
+``ROADMAP.archive.md:264`` and ``:266`` after commit ea66f61). The exemption therefore
+follows the item, keyed by its TITLE so a token rename cannot hide it.
 """
 
 from __future__ import annotations
@@ -71,6 +79,33 @@ def _in_scope_paths() -> list[Path]:
 def _line_is_exempt(line: str) -> bool:
     """A zkm-side citation and a re-mint provenance clause may name the old token."""
     return "zkm/TODO.md" in line or "re-minted from" in line
+
+
+# id:5a0f's own item block: its acceptance text necessarily names both retired tokens.
+# Keyed by title substring (not by token) so a rename cannot hide it, and resolved in
+# BOTH roadmap files because `archive-done.sh` moves the item on close.
+SELF_DESCRIPTION_TITLE = "re-mint this repo's two zkm-homonym ledger tokens"
+
+
+def _self_description_linenos(path: Path) -> set[int]:
+    """1-based line numbers of id:5a0f's own item block in ``path``, empty if absent."""
+    if path.name not in ("ROADMAP.md", "ROADMAP.archive.md"):
+        return set()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next(
+        (
+            i
+            for i, line in enumerate(lines)
+            if SELF_DESCRIPTION_TITLE in line and line.startswith("- [")
+        ),
+        None,
+    )
+    if start is None:
+        return set()
+    end = start + 1
+    while end < len(lines) and not lines[end].startswith("- ["):
+        end += 1
+    return set(range(start + 1, end + 1))
 
 
 def _archived_item_block(title_substring: str) -> list[str]:
@@ -139,7 +174,10 @@ def test_no_live_reference_keeps_the_old_token(key: str):  # roadmap:5a0f
     for path in _in_scope_paths():
         if path.name == "test_ledger_tokens.py":
             continue  # this spec names the old tokens by definition
+        own_description = _self_description_linenos(path)
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if n in own_description:
+                continue
             if old in line and not _line_is_exempt(line):
                 violations.append(f"{path.relative_to(REPO)}:{n}: {line.strip()[:120]}")
     assert not violations, (
