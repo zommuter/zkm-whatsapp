@@ -56,7 +56,7 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
   - **Why INPUT - access**: live user-store mutation + a cross-repo (zkm-stt) dependency that
     must be coordinated; no red test (verified by the migration journey, not a unit test).
 
-- [ ] [ROUTINE] re-mint this repo's two zkm-homonym ledger tokens <!-- id:5a0f -->
+- [x] [ROUTINE] re-mint this repo's two zkm-homonym ledger tokens <!-- id:5a0f -->
   - **Acceptance**: this repo's two ARCHIVED items in `ROADMAP.archive.md` -- "call-log
     ingest: render WhatsApp calls into the per-chat-day transcript" (today `id:5e19`) and
     "W11a-fix: rename manifest `status: system` -> `message_type: system`" (today
