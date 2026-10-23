@@ -79,3 +79,5 @@ If you read the parent box as "the user can browse chats by name in the real sto
 is NOT true yet and the open seam is id:da9f -- say so and the parent can be reopened with
 the container marker alone (untick, keep `@container`), which also keeps it out of the
 backlog scans.
+
+- [ ] **86 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:c0a4, id:2d17, id:4b8e, id:8d67, id:95b7, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:678e; 64 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
