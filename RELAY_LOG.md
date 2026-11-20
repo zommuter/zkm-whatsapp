@@ -275,3 +275,7 @@ every close in the window is internal (ledger tokens, container tick, docs).
 ## 2026-10-23 16:20 -- reviewer (claude-opus-5, fable-standin, relay-loop)
 
 review: id:5a0f/12d5/71bf/3b8a verified green; fixed the id:5a0f spec that archive-done.sh turned red (path-keyed scope -> own-block exemption, 9fba321); 81 pass/1 skip + ruff clean, bdd tier @manual-only (skip recorded); 0 ROUTINE open [id:5a0f,12d5,71bf,3b8a]
+
+## 2026-11-20 08:59 -- integrate (claude-opus-5-5)
+
+widen 4-hex-only ledger-id readers to also accept 6-hex ids (owner 2026-11-20 fleet six-hex switch, routed:957dd2)
