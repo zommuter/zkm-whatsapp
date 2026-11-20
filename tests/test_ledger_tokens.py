@@ -65,8 +65,8 @@ IN_SCOPE_FILES = (
 )
 IN_SCOPE_GLOBS = ("tests/*.py", "scripts/*.py", "scripts/*.sh", "scripts/systemd/*")
 
-OWN_ID_RE = re.compile(r"<!--\s*id:([0-9a-f]{4})\s*-->")
-TOKEN_RE = re.compile(r"[0-9a-f]{4}")
+OWN_ID_RE = re.compile(r"<!--\s*id:([0-9a-f]{4}(?:[0-9a-f]{2})?)\s*-->")
+TOKEN_RE = re.compile(r"[0-9a-f]{4}(?:[0-9a-f]{2})?")
 
 
 def _in_scope_paths() -> list[Path]:
@@ -144,7 +144,7 @@ def test_archived_item_carries_a_fresh_token(key: str):  # roadmap:5a0f
         f"the archived {key} item still owns the homonym token {OLD_TOKENS[key]} -- mint a "
         "fresh one with `~/.claude/skills/meeting/append.sh new-id .` (never invent a token)"
     )
-    assert TOKEN_RE.fullmatch(new), f"{new!r} is not a lowercase 4-hex token"
+    assert TOKEN_RE.fullmatch(new), f"{new!r} is not a lowercase 4- or 6-hex token"
 
 
 def test_the_two_fresh_tokens_are_distinct_and_collide_with_nothing():  # roadmap:5a0f
