@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.8.2 -- 2026-11-24
+
+- review: window closed nothing (72/76 commits are uv.lock cascades); id:5a0f spec re-verified green incl. resurrection check; ruff tier is NOT clean (18 findings, byte-identical at the 2026-10-23 window ref whose log says "ruff clean") -> filed id:3ba0e4 [ROUTINE] + REVIEW_ME box; fixed the CLAUDE.md worktree-pytest gotcha (prescribed venv has no pytest) and contract pointer v26->v28; 81 pass/1 skip, bdd skip recorded; routine_open=1 [id:5a0f,3ba0e4] (id:5a0f,3ba0e4)
+
 ## v0.8.1 -- 2026-10-23
 
 - review: id:5a0f/12d5/71bf/3b8a verified green; fixed the id:5a0f spec that archive-done.sh turned red (path-keyed scope -> own-block exemption, 9fba321); 81 pass/1 skip + ruff clean, bdd tier @manual-only (skip recorded); 0 ROUTINE open (id:5a0f,12d5,71bf,3b8a)
