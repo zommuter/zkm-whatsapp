@@ -306,3 +306,7 @@ pointer refreshed v26 -> v28.
 Re-derivation: 6 open items were all `[INPUT - meeting]`/`[INPUT - access]`; with id:3ba0e4
 filed, routine_open=1. relay-doctor: 0 new, 142 persisting (box already upserted
 mechanically), verdict-invariant replay OK. bump_level="" -- the window closed nothing.
+
+## 2026-11-24 11:29 -- reviewer (claude-opus-5, fable-standin, relay-loop)
+
+review: window closed nothing (72/76 commits are uv.lock cascades); id:5a0f spec re-verified green incl. resurrection check; ruff tier is NOT clean (18 findings, byte-identical at the 2026-10-23 window ref whose log says "ruff clean") -> filed id:3ba0e4 [ROUTINE] + REVIEW_ME box; fixed the CLAUDE.md worktree-pytest gotcha (prescribed venv has no pytest) and contract pointer v26->v28; 81 pass/1 skip, bdd skip recorded; routine_open=1 [id:5a0f,3ba0e4] [id:5a0f,3ba0e4]
