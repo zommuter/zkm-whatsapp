@@ -95,9 +95,13 @@ uv run pytest
   correct at `~/src/zkm/plugins/zkm-whatsapp`. In a worktree under
   `~/.cache/relay/worktrees/...` that path is not a Python project and `uv` fails before
   collecting a single test (`Failed to generate package metadata for zkm`). Run the suite
-  with the main checkout's interpreter instead, from the worktree root, so the plugin
+  with an out-of-worktree interpreter instead, from the worktree root, so the plugin
   modules come from the worktree and zkm comes from the venv:
-  `~/src/zkm/plugins/zkm-whatsapp/.venv/bin/python -m pytest -q`. Do NOT "fix" this by
+  `~/src/zkm/.venv/bin/python -m pytest -q` (81 passed, 1 skipped, 2026-11-24).
+  Use the CORE repo's venv, not this plugin's: `~/src/zkm/plugins/zkm-whatsapp/.venv`
+  has no `pytest` installed (`No module named pytest`, measured 2026-11-24 and already
+  hit by the id:5a0f executor on 2026-11-20), because its dev extras were never synced;
+  `~/src/zkm/.venv` carries pytest 9.0.3 AND an importable `zkm`. Do NOT "fix" this by
   editing the editable path or by `uv sync`-ing inside the worktree.
 - **OS / tooling**: Manjaro — `pamac`, never `pacman -S`. Python via `uv` only.
 
@@ -131,7 +135,7 @@ messages from the main DB and backups collapse on `key_id` automatically.
 **Automatic multi-source iteration** is deferred. Trigger: a concrete need to recover messages
 absent from the current `msgstore.db` (e.g. after a phone wipe / re-install gap).
 
-## Relay contract <!-- relay-executor contract v26 -->
+## Relay contract <!-- relay-executor contract v28 -->
 
 This repo is managed by a reviewer/executor relay. Load `/relay executor` before
 working on any item, then follow its rules exactly.

@@ -279,3 +279,30 @@ review: id:5a0f/12d5/71bf/3b8a verified green; fixed the id:5a0f spec that archi
 ## 2026-11-20 08:59 -- integrate (claude-opus-5-5)
 
 widen 4-hex-only ledger-id readers to also accept 6-hex ids (owner 2026-11-20 fleet six-hex switch, routed:957dd2)
+
+## 2026-11-24 -- reviewer (claude-opus-5) notes, pre-checkpoint
+
+Window 700c54d1a4d9..51a18edc (76 commits): 72 are `uv.lock` zkm-cascade refreshes, 2 relay
+birth markers, 1 checkpoint, and ONE substantive change -- ba46945 widening `OWN_ID_RE` /
+`TOKEN_RE` in `tests/test_ledger_tokens.py` to 4-or-6-hex. No ROADMAP/TODO checkbox changed
+state in the window, so nothing was closed on it. Resurrection check RUN: the window-ref
+version of that test file, dropped into a `git archive` snapshot of HEAD (so its
+own-filename exemption still applies -- a differently-named copy self-trips the spec), is
+9 passed, so the widening hid nothing.
+Tiers: pytest 81 passed / 1 skipped (`tests/test_convert.py:266`, the documented WAL
+self-skip) with `~/src/zkm/.venv/bin/python -m pytest -q`. ruff `check .` reports 18
+findings -- NOT clean, correcting the 2026-10-23 entry above: each finding is byte-identical
+at that review's own window ref, so it was accumulated debt then too, and the "ruff clean"
+claim came from a file-scoped run. Filed as id:3ba0e4 `[ROUTINE]` with a REVIEW_ME box on
+whether the repo-wide gate is wanted at all.
+SKIPPED-TIER: bdd -- `features/manual.feature` is 7 `@manual` scenarios with no step
+implementations and no `behave` in any available venv; unchanged since the last review and
+no item's done-check rests on it.
+Doc drift fixed: the CLAUDE.md gotcha prescribed
+`~/src/zkm/plugins/zkm-whatsapp/.venv/bin/python -m pytest` for worktree runs, and that venv
+has no pytest (`No module named pytest`) -- the id:5a0f executor hit it on 2026-11-20 and
+worked around it in a commit message. Now names `~/src/zkm/.venv` and says why. Contract
+pointer refreshed v26 -> v28.
+Re-derivation: 6 open items were all `[INPUT - meeting]`/`[INPUT - access]`; with id:3ba0e4
+filed, routine_open=1. relay-doctor: 0 new, 142 persisting (box already upserted
+mechanically), verdict-invariant replay OK. bump_level="" -- the window closed nothing.

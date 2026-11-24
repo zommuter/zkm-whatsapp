@@ -80,6 +80,22 @@ is NOT true yet and the open seam is id:da9f -- say so and the parent can be reo
 the container marker alone (untick, keep `@container`), which also keeps it out of the
 backlog scans.
 
+## id:3ba0e4 -- is `ruff check .` a repo-wide gate, or stays per-file?
+
+`CLAUDE.md` states the lint policy as `uv run ruff check <files>` -- "keep YOUR files
+clean", i.e. per-file discipline. `ruff check .` over the whole repo reports 18 findings
+(16 E501, 2 I001, 2 UP031), all byte-identical at the 2026-10-23 window ref, so they are
+accumulated debt and not this window's work. The 2026-11-24 review filed id:3ba0e4
+`[ROUTINE]` to clear them, which presumes you want the repo-wide gate.
+
+Decide: (a) keep id:3ba0e4 as filed (one mechanical reflow pass, then `ruff check .`
+stays green and becomes a real gate), or (b) keep the policy per-file and drop the item --
+the findings are cosmetic and no test depends on them. Do NOT resolve it by raising
+`line-length`; the item forbids that explicitly. The item is left DISPATCHABLE on purpose,
+so an executor may land the reflow before you read this: it is a reversible whitespace /
+import-order pass, and the durable question here is only whether `ruff check .` stays
+enforced afterwards.
+
 ## TODO.md prose-length findings -- the ratchet has no baseline here (review 2026-10-23)
 
 - [ ] **12 NEW relay-doctor findings, all one class: TODO.md item prose over the 500-char
@@ -95,4 +111,4 @@ backlog scans.
   these as advisory. See them with
   `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"`. No code action.
 
-- [ ] **86 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:c0a4, id:2d17, id:4b8e, id:8d67, id:95b7, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:678e; 64 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **142 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-24; ids: id:ddb9, id:2d17, id:058c, id:8040, id:da9f, id:3b8a, id:c0a4, id:367f, id:bf12, id:4b8e, id:8d67, id:cb22, id:5a0f, id:8206, id:bf7c, id:83d09a, id:0a22, id:ba95, id:8a76, id:6065, id:9298, id:1eca, id:2e1f, id:ff9f, id:6d47, id:56e0ab, id:eb8d44, id:24b0, id:496b, id:ddaf2a, id:ee573c, id:7739d6, id:d67f, id:678e; 108 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
