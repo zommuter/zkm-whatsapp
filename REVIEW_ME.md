@@ -80,6 +80,19 @@ is NOT true yet and the open seam is id:da9f -- say so and the parent can be reo
 the container marker alone (untick, keep `@container`), which also keeps it out of the
 backlog scans.
 
+## id:3ba0e4 -- is `ruff check .` a repo-wide gate, or stays per-file?
+
+`CLAUDE.md` states the lint policy as `uv run ruff check <files>` -- "keep YOUR files
+clean", i.e. per-file discipline. `ruff check .` over the whole repo reports 18 findings
+(16 E501, 2 I001, 2 UP031), all byte-identical at the 2026-10-23 window ref, so they are
+accumulated debt and not this window's work. The 2026-11-24 review filed id:3ba0e4
+`[ROUTINE]` to clear them, which presumes you want the repo-wide gate.
+
+Decide: (a) keep id:3ba0e4 as filed (one mechanical reflow pass, then `ruff check .`
+stays green and becomes a real gate), or (b) decline it and keep the policy per-file, in
+which case drop the item -- the findings are cosmetic and no test depends on them. Do NOT
+resolve it by raising `line-length`; the item forbids that explicitly.
+
 ## TODO.md prose-length findings -- the ratchet has no baseline here (review 2026-10-23)
 
 - [ ] **12 NEW relay-doctor findings, all one class: TODO.md item prose over the 500-char
