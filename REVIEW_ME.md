@@ -89,9 +89,12 @@ accumulated debt and not this window's work. The 2026-11-24 review filed id:3ba0
 `[ROUTINE]` to clear them, which presumes you want the repo-wide gate.
 
 Decide: (a) keep id:3ba0e4 as filed (one mechanical reflow pass, then `ruff check .`
-stays green and becomes a real gate), or (b) decline it and keep the policy per-file, in
-which case drop the item -- the findings are cosmetic and no test depends on them. Do NOT
-resolve it by raising `line-length`; the item forbids that explicitly.
+stays green and becomes a real gate), or (b) keep the policy per-file and drop the item --
+the findings are cosmetic and no test depends on them. Do NOT resolve it by raising
+`line-length`; the item forbids that explicitly. The item is left DISPATCHABLE on purpose,
+so an executor may land the reflow before you read this: it is a reversible whitespace /
+import-order pass, and the durable question here is only whether `ruff check .` stays
+enforced afterwards.
 
 ## TODO.md prose-length findings -- the ratchet has no baseline here (review 2026-10-23)
 
