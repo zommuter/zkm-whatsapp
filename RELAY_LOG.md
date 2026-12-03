@@ -320,3 +320,7 @@ refactor: none needed -- mechanical reflow is the whole item.
 ## 2026-12-03 23:06 -- executor (sonnet, relay-loop)
 
 id:3ba0e4: cleared 18 ruff findings by reflow; ruff clean, pytest 81 passed / 1 skipped [id:3ba0e4]
+
+## 2026-12-03 23:28 -- reviewer (claude-opus-5, fable-standin, relay-loop)
+
+review: id:3ba0e4 verified genuinely green (81 pass/1 skip + ruff clean, resurrection check of the 4 pre-window test files passes, no noqa/config loosening); id:5a0f spec confirmed own-block-keyed so the archive hop cannot re-red it; refreshed the CLAUDE.md contract pointer v28->v29 and its retired skill-load body; SKIPPED-TIER: bdd -- features/manual.feature @manual-only, behave not importable; 0 new relay-doctor findings (205 persisting); 6 open items all owner-lane, routine_open=0 [id:3ba0e4]
