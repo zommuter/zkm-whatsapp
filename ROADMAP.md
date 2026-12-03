@@ -74,7 +74,7 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
     dotclaude-skills, id:8206). Hygiene only -- relay readers handle both namespaces, so
     nothing is broken while this is open.
 
-- [ ] [ROUTINE] clear the 18 pre-existing `ruff check` findings <!-- id:3ba0e4 -->
+- [x] [ROUTINE] clear the 18 pre-existing `ruff check` findings <!-- id:3ba0e4 -->
   - **Why ROUTINE**: mechanical reflow, no behaviour change. 16 are E501 (7 in
     `convert.py`, 9 across `tests/`), 2 are `I001` import order (`tests/test_convert.py`,
     `tests/test_media.py`, both `--fix`-able), 2 are `UP031` percent-format in
