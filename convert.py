@@ -522,7 +522,8 @@ def _render_file(
             }
             if nc:
                 # Persist message_type + number_change so reconstitution rebuilds the system line.
-                # message_type: system is messaging-namespaced; status: stays core-owned (roadmap:71bf).
+                # message_type: system is messaging-namespaced; status: stays core-owned
+                # (roadmap:71bf).
                 entry["message_type"] = "system"
                 entry["number_change"] = {"old": nc["old"], "new": nc["new"]}
             else:
@@ -582,7 +583,9 @@ def _render_file(
             prefix = ""
             lines.append(f"[{time_str}] {sender}: {prefix}{body} <!-- key_id: {m['key_id']} -->")
         elif m["revoked"]:
-            lines.append(f"[{time_str}] {sender}: {_DELETED_SENTINEL} <!-- key_id: {m['key_id']} -->")
+            lines.append(
+                f"[{time_str}] {sender}: {_DELETED_SENTINEL} <!-- key_id: {m['key_id']} -->"
+            )
         elif m["media_path"] or m["mime_type"]:
             cas_rel = m.get("cas_rel")
             if cas_rel:
@@ -671,7 +674,11 @@ def convert(
 ) -> list[Path]:
     source_db = Path(config["source_db"]).expanduser().resolve()
     _assert_sqlite_source(source_db)
-    tz: TzInfo = ZoneInfo(config["timezone"]) if "timezone" in config else (datetime.now().astimezone().tzinfo or ZoneInfo("UTC"))
+    tz: TzInfo = (
+        ZoneInfo(config["timezone"])
+        if "timezone" in config
+        else (datetime.now().astimezone().tzinfo or ZoneInfo("UTC"))
+    )
     # media_root anchors the *relative* file_path values stored in message_media
     # (e.g. "Media/WhatsApp Voice Notes/…/x.opus") to the on-disk WhatsApp media
     # tree. Without it those relative paths never resolve and media is skipped.
@@ -783,12 +790,19 @@ def convert(
             if not (set(new_by_key) - set(existing)):
                 continue  # all new key_ids already in file → skip (no change)
 
-            all_msgs_by_key = {**{k: _reconstitute(v, tz, thread_id=tid) for k, v in existing.items()}, **new_by_key}
-            all_msgs = sorted(all_msgs_by_key.values(), key=lambda m: (m["timestamp_ms"], m["key_id"]))
+            all_msgs_by_key = {
+                **{k: _reconstitute(v, tz, thread_id=tid) for k, v in existing.items()},
+                **new_by_key,
+            }
+            all_msgs = sorted(
+                all_msgs_by_key.values(), key=lambda m: (m["timestamp_ms"], m["key_id"])
+            )
 
             # Determine participants; use the first regular message for chat metadata
             # (call dicts have chat_jid_row_id=None / chat_name=None by design).
-            sample = next((m for m in new_msgs if m.get("chat_jid_row_id") is not None), new_msgs[0])
+            sample = next(
+                (m for m in new_msgs if m.get("chat_jid_row_id") is not None), new_msgs[0]
+            )
             participants = _build_participants(
                 con, chat_jid, sample.get("chat_jid_row_id"), jid_map, owner_jid, all_msgs
             )
@@ -1085,7 +1099,8 @@ def _reconstitute(entry: dict, tz: TzInfo, *, thread_id: str | None = None) -> d
     Handles three entry shapes:
     - Regular messages: ``key_id``, ``status``, optional ``text``/``quoted_key_id``/``media``
     - System events (id:w11): ``message_type: system``, ``number_change``
-    - Call entries (id:12d5): ``call_id``, ``message_type: call``, ``call: {direction, kind, duration}``
+    - Call entries (id:12d5): ``call_id``, ``message_type: call``,
+      ``call: {direction, kind, duration}``
 
     Old entries without new keys load without error (bodies stay blank).
     Pass ``thread_id`` to enable re-derivation of ``cas_rel`` for media entries.
