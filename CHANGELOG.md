@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.9.1 -- 2026-12-03
+
+- review: id:3ba0e4 verified genuinely green (81 pass/1 skip + ruff clean, resurrection check of the 4 pre-window test files passes, no noqa/config loosening); id:5a0f spec confirmed own-block-keyed so the archive hop cannot re-red it; refreshed the CLAUDE.md contract pointer v28->v29 and its retired skill-load body; SKIPPED-TIER: bdd -- features/manual.feature @manual-only, behave not importable; 0 new relay-doctor findings (205 persisting); 6 open items all owner-lane, routine_open=0 (id:3ba0e4)
+
 ## v0.9.0 -- 2026-12-03
 
 - id:3ba0e4: cleared 18 ruff findings by reflow; ruff clean, pytest 81 passed / 1 skipped (id:3ba0e4)
