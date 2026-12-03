@@ -96,6 +96,14 @@ so an executor may land the reflow before you read this: it is a reversible whit
 import-order pass, and the durable question here is only whether `ruff check .` stays
 enforced afterwards.
 
+**Status 2026-12-03 (review):** the reflow LANDED (commit 425320b, id:3ba0e4 closed and
+archived) and `~/src/zkm/.venv/bin/python -m ruff check .` now prints `All checks passed!`
+with the config untouched (`line-length = 100`, `select = ["E", "F", "I", "UP"]`); the
+pre-window test files still pass against the new tree (resurrection check). So only
+half (a)/(b) is left: `CLAUDE.md` still states the policy per-file, so say whether that
+line should become `uv run ruff check .` (repo-wide gate, now cost-free) or stay per-file.
+The reviewer did not edit the policy line: that wording is the owner's call.
+
 ## TODO.md prose-length findings -- the ratchet has no baseline here (review 2026-10-23)
 
 - [ ] **12 NEW relay-doctor findings, all one class: TODO.md item prose over the 500-char
