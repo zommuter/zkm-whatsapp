@@ -316,3 +316,7 @@ review: window closed nothing (72/76 commits are uv.lock cascades); id:5a0f spec
 Worked id:3ba0e4 -- cleared the 18 ruff findings by reflow only (2 I001 via --fix, 2 UP031 converted to f-string SQL, 14 E501 wrapped); config unchanged, pytest 81 passed / 1 skipped.
 Friction: none.
 refactor: none needed -- mechanical reflow is the whole item.
+
+## 2026-12-03 23:06 -- executor (sonnet, relay-loop)
+
+id:3ba0e4: cleared 18 ruff findings by reflow; ruff clean, pytest 81 passed / 1 skipped [id:3ba0e4]
