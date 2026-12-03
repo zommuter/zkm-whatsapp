@@ -31,7 +31,7 @@ MISSED_CALL_ID = "CALL_VOICE_IN_1"
 def _make_db(path: Path, *, with_call_log: bool) -> None:
     con = sqlite3.connect(path)
     con.executescript(
-        """
+        f"""
         CREATE TABLE jid (_id INTEGER PRIMARY KEY, user TEXT NOT NULL, server TEXT NOT NULL);
         CREATE TABLE chat (_id INTEGER PRIMARY KEY, jid_row_id INTEGER NOT NULL, subject TEXT);
         CREATE TABLE message (
@@ -43,13 +43,12 @@ def _make_db(path: Path, *, with_call_log: bool) -> None:
         INSERT INTO jid VALUES (2, '41792222222', 's.whatsapp.net');  -- contact
         INSERT INTO chat VALUES (1, 2, NULL);                         -- 1:1 with contact
         -- one ordinary message so the chat/day file exists; calls merge into it
-        INSERT INTO message VALUES (1, 'MSG001', %d, 0, 'hi', 1, 2, 0);
+        INSERT INTO message VALUES (1, 'MSG001', {BASE_TS}, 0, 'hi', 1, 2, 0);
         """
-        % BASE_TS
     )
     if with_call_log:
         con.executescript(
-            """
+            f"""
             CREATE TABLE call_log (
                 _id INTEGER PRIMARY KEY,
                 jid_row_id INTEGER NOT NULL,
@@ -60,11 +59,10 @@ def _make_db(path: Path, *, with_call_log: bool) -> None:
                 duration INTEGER NOT NULL DEFAULT 0
             );
             -- connected outgoing VIDEO call (duration > 0)
-            INSERT INTO call_log VALUES (1, 2, 1, '%s', %d, 1, 222);
+            INSERT INTO call_log VALUES (1, 2, 1, '{CONNECTED_CALL_ID}', {BASE_TS + 60000}, 1, 222);
             -- missed incoming VOICE call (duration == 0 → not connected)
-            INSERT INTO call_log VALUES (2, 2, 0, '%s', %d, 0, 0);
+            INSERT INTO call_log VALUES (2, 2, 0, '{MISSED_CALL_ID}', {BASE_TS + 120000}, 0, 0);
             """
-            % (CONNECTED_CALL_ID, BASE_TS + 60000, MISSED_CALL_ID, BASE_TS + 120000)
         )
     con.commit()
     con.close()
@@ -130,6 +128,7 @@ def test_no_call_log_table_is_harmless(store: Path, tmp_path: Path):  # roadmap:
     # regression-guard (passes today): a DB without call_log converts normally, no call lines.
     db = tmp_path / "nocalls.db"
     _make_db(db, with_call_log=False)
-    written = convert(store, {"source_db": str(db), "owner_jid": OWNER_JID, "timezone": "Europe/Zurich"})
+    cfg = {"source_db": str(db), "owner_jid": OWNER_JID, "timezone": "Europe/Zurich"}
+    written = convert(store, cfg)
     assert written
     assert "missed" not in "\n".join(_day_bodies(store)).lower()

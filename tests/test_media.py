@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from convert import convert, PLUGIN_NAME, _thread_id
-
 from conftest import MEDIA_BYTES, MEDIA_FILENAME, MEDIA_MIME
 
+from convert import PLUGIN_NAME, _thread_id, convert
 
 OWNER_JID = "41791111111@s.whatsapp.net"
 CONTACT_A_JID = "41792222222@s.whatsapp.net"

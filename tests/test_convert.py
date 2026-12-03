@@ -293,7 +293,7 @@ def test_wal_safe_source_with_wal(tmp_path: Path):
 
 def test_convert_wal_frames_visible(store: Path, tmp_path: Path, config: dict):
     """W9: convert() reads messages committed only to WAL (not in main db file)."""
-    from conftest import _create_test_db, MEDIA_FILENAME, MEDIA_BYTES
+    from conftest import MEDIA_BYTES, MEDIA_FILENAME, _create_test_db
 
     # Build a full schema db (same schema as test_db) in WAL mode
     wal_db = tmp_path / "msgstore_wal.db"
@@ -309,7 +309,8 @@ def test_convert_wal_frames_visible(store: Path, tmp_path: Path, config: dict):
     con_reader = sqlite3.connect(wal_db)
     con_reader.execute("BEGIN")
     con.execute(
-        "INSERT INTO message VALUES (200, 'WAL_TEST_KEY', 1744553000000, 0, 'wal-only content', 1, 2, 0)"
+        "INSERT INTO message VALUES "
+        "(200, 'WAL_TEST_KEY', 1744553000000, 0, 'wal-only content', 1, 2, 0)"
     )
     con.commit()
     con.close()
