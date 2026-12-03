@@ -96,6 +96,14 @@ so an executor may land the reflow before you read this: it is a reversible whit
 import-order pass, and the durable question here is only whether `ruff check .` stays
 enforced afterwards.
 
+**Status 2026-12-03 (review):** the reflow LANDED (commit 425320b, id:3ba0e4 closed and
+archived) and `~/src/zkm/.venv/bin/python -m ruff check .` now prints `All checks passed!`
+with the config untouched (`line-length = 100`, `select = ["E", "F", "I", "UP"]`); the
+pre-window test files still pass against the new tree (resurrection check). So only
+half (a)/(b) is left: `CLAUDE.md` still states the policy per-file, so say whether that
+line should become `uv run ruff check .` (repo-wide gate, now cost-free) or stay per-file.
+The reviewer did not edit the policy line: that wording is the owner's call.
+
 ## TODO.md prose-length findings -- the ratchet has no baseline here (review 2026-10-23)
 
 - [ ] **12 NEW relay-doctor findings, all one class: TODO.md item prose over the 500-char
@@ -111,4 +119,4 @@ enforced afterwards.
   these as advisory. See them with
   `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"`. No code action.
 
-- [ ] **142 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-24; ids: id:ddb9, id:2d17, id:058c, id:8040, id:da9f, id:3b8a, id:c0a4, id:367f, id:bf12, id:4b8e, id:8d67, id:cb22, id:5a0f, id:8206, id:bf7c, id:83d09a, id:0a22, id:ba95, id:8a76, id:6065, id:9298, id:1eca, id:2e1f, id:ff9f, id:6d47, id:56e0ab, id:eb8d44, id:24b0, id:496b, id:ddaf2a, id:ee573c, id:7739d6, id:d67f, id:678e; 108 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **205 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-12-03; ids: id:ddb9, id:2d17, id:058c, id:8040, id:da9f, id:3b8a, id:c0a4, id:367f, id:bf12, id:4b8e, id:8d67, id:cb22, id:5a0f, id:8206, id:bf7c, id:ba95, id:6065, id:9298, id:1eca, id:2e1f, id:ff9f, id:6d47, id:ee573c, id:7739d6, id:d67f, id:726d, id:1c35, id:4194f5, id:a7652e, id:62bb, id:eadb, id:0a0b, id:d14465, id:3f7e, id:5761, id:4ae4f3, id:cba1, id:3519bd, id:de8d, id:1581b5, +11 more; 99 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
