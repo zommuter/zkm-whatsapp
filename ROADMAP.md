@@ -74,22 +74,3 @@ Central-ledger mirror: items below reuse the `id:` tokens of their counterparts 
     dotclaude-skills, id:8206). Hygiene only -- relay readers handle both namespaces, so
     nothing is broken while this is open.
 
-- [x] [ROUTINE] clear the 18 pre-existing `ruff check` findings <!-- id:3ba0e4 -->
-  - **Why ROUTINE**: mechanical reflow, no behaviour change. 16 are E501 (7 in
-    `convert.py`, 9 across `tests/`), 2 are `I001` import order (`tests/test_convert.py`,
-    `tests/test_media.py`, both `--fix`-able), 2 are `UP031` percent-format in
-    `tests/test_call_log.py`. Reflow only; never widen `line-length` to make the check
-    pass, and never touch an assertion while rewrapping a test line.
-  - **Acceptance**: `ruff check .` exits 0 with the repo's current config
-    (`line-length = 100`, `select = ["E", "F", "I", "UP"]`, unchanged), and the pytest
-    suite is still 81 passed / 1 skipped.
-  - **Done-check**: `~/src/zkm/.venv/bin/python -m ruff check . --output-format concise`
-    prints `All checks passed!` (currently: `Found 18 errors.` -- this is the red spec),
-    then `~/src/zkm/.venv/bin/python -m pytest -q`.
-  - **Context**: the 2026-10-23 review recorded "ruff clean" in `RELAY_LOG.md` and in its
-    summary; re-measured 2026-11-24 the tier reports 18 errors, and every one is
-    byte-identical at that review's own window ref
-    (`awk 'length>100'` counts per file: `convert.py` 7 then and now,
-    `tests/test_media_root.py` 5, `tests/test_call_log.py` 1, `tests/test_convert.py` 1),
-    so the claim came from a file-scoped run, not from a clean repo. Filed by the
-    2026-11-24 review.
